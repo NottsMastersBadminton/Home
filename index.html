@@ -167,43 +167,44 @@
   gtag('config', 'G-2LZ8WDPHSL');
 </script>
 
-  <!-- CHRISTMAS FEATURES -->
+ <!-- CHRISTMAS FEATURES -->
 <style>
   .christmas-card {
     background: linear-gradient(135deg, #b30000, #006400);
     color: white;
     text-align: center;
+    border: 4px solid gold;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
   }
 
   .christmas-card h3 {
     color: white !important;
     margin-top: 0;
+    font-size: 1.8rem;
   }
 
   #christmas-timer {
-    font-size: 1.7rem;
+    font-size: 2rem;
     font-weight: 700;
     margin: 0;
   }
 
-  .snowflake {
+  .christmas-icon {
     position: fixed;
-    top: -20px;
-    color: white;
+    top: -40px;
     pointer-events: none;
     user-select: none;
     z-index: 9999;
-    opacity: 0.8;
-    animation-name: snowfall;
+    animation-name: fall;
     animation-timing-function: linear;
   }
 
-  @keyframes snowfall {
+  @keyframes fall {
     from {
-      transform: translateY(-20px);
+      transform: translateY(-40px) rotate(0deg);
     }
     to {
-      transform: translateY(110vh);
+      transform: translateY(110vh) rotate(360deg);
     }
   }
 </style>
@@ -212,10 +213,11 @@
 document.addEventListener("DOMContentLoaded", function () {
 
   /* Add Christmas Countdown Card */
-  const aboutCard = document.querySelector(".section-card");
+  const seasonCard = document.getElementById("season-timer");
 
-  if (aboutCard) {
+  if (seasonCard) {
     const christmasCard = document.createElement("div");
+
     christmasCard.className = "section-card christmas-card";
 
     christmasCard.innerHTML = `
@@ -223,7 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <p id="christmas-timer"></p>
     `;
 
-    aboutCard.parentNode.insertBefore(christmasCard, aboutCard.nextSibling);
+    seasonCard.insertAdjacentElement("afterend", christmasCard);
   }
 
   /* Countdown */
@@ -233,6 +235,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const diff = christmas - now;
 
     const timer = document.getElementById("christmas-timer");
+
     if (!timer) return;
 
     if (diff <= 0) {
@@ -252,21 +255,33 @@ document.addEventListener("DOMContentLoaded", function () {
   updateChristmasCountdown();
   setInterval(updateChristmasCountdown, 60000);
 
-  /* Snow */
- function createSnowflake() {
-  const item = document.createElement("div");
+  /* Falling Christmas Icons */
+  const icons = ["🎄", "🎅", "🎁", "⭐", "🔔"];
 
-  const symbols = ["🎄", "🎅", "🎁", "⭐", "🔔"];
-  item.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+  function createChristmasIcon() {
+    const icon = document.createElement("div");
 
-  item.className = "snowflake";
-  item.style.left = Math.random() * window.innerWidth + "px";
-  item.style.fontSize = (16 + Math.random() * 12) + "px";
-  item.style.animationDuration = (8 + Math.random() * 6) + "s";
+    icon.className = "christmas-icon";
+    icon.textContent =
+      icons[Math.floor(Math.random() * icons.length)];
 
-  document.body.appendChild(item);
+    icon.style.left =
+      Math.random() * window.innerWidth + "px";
 
-  setTimeout(() => item.remove(), 15000);
+    icon.style.fontSize =
+      (18 + Math.random() * 16) + "px";
+
+    icon.style.animationDuration =
+      (8 + Math.random() * 6) + "s";
+
+    document.body.appendChild(icon);
+
+    setTimeout(() => {
+      icon.remove();
+    }, 15000);
+  }
+
+  setInterval(createChristmasIcon, 500);
 });
 </script>
 <!-- END CHRISTMAS FEATURES -->
