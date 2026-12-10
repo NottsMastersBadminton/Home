@@ -167,6 +167,120 @@
   gtag('config', 'G-2LZ8WDPHSL');
 </script>
 
+  <!-- CHRISTMAS FEATURES -->
+<style>
+  .christmas-card {
+    background: linear-gradient(135deg, #b30000, #006400);
+    color: white;
+    text-align: center;
+  }
+
+  .christmas-card h3 {
+    color: white !important;
+    margin-top: 0;
+  }
+
+  #christmas-timer {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    z-index: 9999;
+    opacity: 0.8;
+    animation-name: snowfall;
+    animation-timing-function: linear;
+  }
+
+  @keyframes snowfall {
+    from {
+      transform: translateY(-20px);
+    }
+    to {
+      transform: translateY(110vh);
+    }
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* Add Christmas Countdown Card */
+  const aboutCard = document.querySelector(".section-card");
+
+  if (aboutCard) {
+    const christmasCard = document.createElement("div");
+    christmasCard.className = "section-card christmas-card";
+
+    christmasCard.innerHTML = `
+      <h3>🎄 Christmas Countdown 🎄</h3>
+      <p id="christmas-timer"></p>
+    `;
+
+    aboutCard.parentNode.insertBefore(christmasCard, aboutCard.nextSibling);
+  }
+
+  /* Countdown */
+  function updateChristmasCountdown() {
+    const christmas = new Date("2026-12-25T00:00:00");
+    const now = new Date();
+    const diff = christmas - now;
+
+    const timer = document.getElementById("christmas-timer");
+    if (!timer) return;
+
+    if (diff <= 0) {
+      timer.textContent =
+        "🎅 Merry Christmas from Notts Masters Badminton! 🎄";
+      return;
+    }
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff / 3600000) % 24);
+    const mins = Math.floor((diff / 60000) % 60);
+
+    timer.textContent =
+      `${days} days ${hours} hours ${mins} minutes until Christmas`;
+  }
+
+  updateChristmasCountdown();
+  setInterval(updateChristmasCountdown, 60000);
+
+  /* Snow */
+  function createSnowflake() {
+    const snowflake = document.createElement("div");
+
+    snowflake.className = "snowflake";
+    snowflake.innerHTML =
+      ["❄", "❅", "❆"][Math.floor(Math.random() * 3)];
+
+    snowflake.style.left =
+      Math.random() * window.innerWidth + "px";
+
+    snowflake.style.fontSize =
+      (12 + Math.random() * 20) + "px";
+
+    snowflake.style.animationDuration =
+      (6 + Math.random() * 8) + "s";
+
+    document.body.appendChild(snowflake);
+
+    setTimeout(() => {
+      snowflake.remove();
+    }, 14000);
+  }
+
+  setInterval(createSnowflake, 300);
+});
+</script>
+<!-- END CHRISTMAS FEATURES -->
+
 <body>
 
 <header>
