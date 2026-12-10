@@ -212,11 +212,12 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-  /* Add Christmas Countdown Card */
-  const aboutCard = document.querySelector(".section-card");
+   /* Add Christmas Countdown Card */
+  const seasonCard = document.getElementById("season-timer");
 
-  if (aboutCard) {
+  if (seasonCard) {
     const christmasCard = document.createElement("div");
+
     christmasCard.className = "section-card christmas-card";
 
     christmasCard.innerHTML = `
@@ -224,16 +225,17 @@ document.addEventListener("DOMContentLoaded", function () {
       <p id="christmas-timer"></p>
     `;
 
-    aboutCard.parentNode.insertBefore(christmasCard, aboutCard.nextSibling);
+    seasonCard.insertAdjacentElement("afterend", christmasCard);
   }
 
   /* Countdown */
   function updateChristmasCountdown() {
-    const christmas = new Date("2026-12-25T00:00:00");
+    const christmas = new Date("2026-12-10T00:00:00");
     const now = new Date();
     const diff = christmas - now;
 
     const timer = document.getElementById("christmas-timer");
+
     if (!timer) return;
 
     if (diff <= 0) {
