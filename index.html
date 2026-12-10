@@ -168,121 +168,125 @@
 </script>
 
  <br>
-<!-- CHRISTMAS FEATURES -->
-<style>
-  .christmas-card {
-    background: linear-gradient(135deg, #b30000, #006400);
-    color: white;
-    text-align: center;
-  }
+/* Countdown */
+function updateChristmasCountdown() {
 
-  .christmas-card h3 {
-    color: white !important;
-    margin-top: 0;
-  }
+  const now = new Date();
 
-  #christmas-timer {
-    font-size: 1.7rem;
-    font-weight: 700;
-    margin: 0;
-  }
+  const christmas = new Date("2026-12-25T00:00:00");
+  const boxingDay = new Date("2026-12-26T00:00:00");
+  const newYear = new Date("2027-01-01T00:00:00");
 
-  .snowflake {
-    position: fixed;
-    top: -20px;
-    color: white;
-    pointer-events: none;
-    user-select: none;
-    z-index: 9999;
-    opacity: 0.8;
-    animation-name: snowfall;
-    animation-timing-function: linear;
-  }
+  const timer = document.getElementById("christmas-timer");
+  const title = document.querySelector(".christmas-card h3");
 
-  @keyframes snowfall {
-    from {
-      transform: translateY(-20px);
-    }
-    to {
-      transform: translateY(110vh);
-    }
-  }
-</style>
+  if (!timer || !title) return;
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
+  /* Before Christmas */
+  if (now < christmas) {
 
-   /* Add Christmas Countdown Card */
-  const seasonCard = document.getElementById("season-timer");
-
-  if (seasonCard) {
-    const christmasCard = document.createElement("div");
-
-    christmasCard.className = "section-card christmas-card";
-
-    christmasCard.innerHTML = `
-      <h3>🎄 Christmas Countdown 🎄</h3>
-      <p id="christmas-timer"></p>
-    `;
-
-    seasonCard.insertAdjacentElement("afterend", christmasCard);
-  }
-
-  /* Countdown */
-  function updateChristmasCountdown() {
-    const christmas = new Date("2026-12-25T00:00:00");
-    const now = new Date();
     const diff = christmas - now;
-
-    const timer = document.getElementById("christmas-timer");
-
-    if (!timer) return;
-
-    if (diff <= 0) {
-      timer.textContent =
-        "🎅 Merry Christmas from Notts Masters Badminton! 🎄";
-      return;
-    }
 
     const days = Math.floor(diff / 86400000);
     const hours = Math.floor((diff / 3600000) % 24);
     const mins = Math.floor((diff / 60000) % 60);
 
+    title.textContent = "🎄 Christmas Countdown 🎄";
     timer.textContent =
       `${days} days ${hours} hours ${mins} minutes until Christmas`;
+
+    return;
   }
 
-  updateChristmasCountdown();
-  setInterval(updateChristmasCountdown, 60000);
+  /* Christmas Day */
+  if (now < boxingDay) {
 
-  /* Snow */
-  function createSnowflake() {
-    const snowflake = document.createElement("div");
+    title.textContent = "🎅 Merry Christmas 🎅";
+    timer.textContent =
+      "Wishing all Notts Masters players and supporters a fantastic Christmas!";
 
-    snowflake.className = "snowflake";
-    snowflake.innerHTML =
-      ["❄", "❅", "❆"][Math.floor(Math.random() * 3)];
-
-    snowflake.style.left =
-      Math.random() * window.innerWidth + "px";
-
-    snowflake.style.fontSize =
-      (12 + Math.random() * 20) + "px";
-
-    snowflake.style.animationDuration =
-      (6 + Math.random() * 8) + "s";
-
-    document.body.appendChild(snowflake);
-
-    setTimeout(() => {
-      snowflake.remove();
-    }, 14000);
+    return;
   }
 
-  setInterval(createSnowflake, 300);
-});
-</script>
-<!-- END CHRISTMAS FEATURES -->
+  /* New Year Countdown */
+  if (now < newYear) {
+
+    const diff = newYear - now;
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff / 3600000) % 24);
+    const mins = Math.floor((diff / 60000) % 60);
+
+    title.textContent = "🎆 New Year Countdown 🎆";
+    timer.textContent =
+      `${days} days ${hours} hours ${mins} minutes until 2027`;
+
+    return;
+  }
+
+  /* After New Year */
+
+  title.textContent = "🎉 Happy New Year 🎉";
+  timer.textContent =
+    "Good luck to all Notts Masters teams in 2027! 🏸";
+}
+
+updateChristmasCountdown();
+setInterval(updateChristmasCountdown, 60000);
+
+
+/* Falling Effects */
+function createFestiveEffect() {
+
+  const now = new Date();
+
+  const christmas = new Date("2026-12-25T00:00:00");
+  const boxingDay = new Date("2026-12-26T00:00:00");
+  const newYear = new Date("2027-01-01T00:00:00");
+
+  const item = document.createElement("div");
+
+  item.className = "snowflake";
+
+  let icons;
+
+  if (now < christmas) {
+
+    icons = ["❄","❅","❆"];
+
+  } else if (now < boxingDay) {
+
+    icons = ["🎄","🎅","🎁","⭐","🔔"];
+
+  } else if (now < newYear) {
+
+    icons = ["🎆","🎇","✨","⭐","🥂","🎉"];
+
+  } else {
+
+    icons = ["🎉","🎆","✨","🏸"];
+  }
+
+  item.innerHTML =
+    icons[Math.floor(Math.random() * icons.length)];
+
+  item.style.left =
+    Math.random() * window.innerWidth + "px";
+
+  item.style.fontSize =
+    (16 + Math.random() * 16) + "px";
+
+  item.style.animationDuration =
+    (8 + Math.random() * 6) + "s";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => {
+    item.remove();
+  }, 15000);
+}
+
+setInterval(createFestiveEffect, 500);
 
 <body>
 
