@@ -16,12 +16,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <style>
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: #f5f5f5;
-      color: #222;
-    }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f5f5f5; color: #222; }
 
     header {
       background: #0a1a33;
@@ -30,8 +25,27 @@
       text-align: center;
     }
 
+    nav {
+      background: #13294b;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px 15px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
     .container {
-      max-width: 1200px;
+      max-width: 1000px;
       margin: 40px auto;
       padding: 0 20px 40px;
       text-align: center;
@@ -59,16 +73,16 @@
       border-radius: 6px;
       border: 1px solid #ccc;
       font-size: 1rem;
-      box-sizing: border-box;
     }
 
     .toggle-password {
       position: absolute;
-      right: 12px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       cursor: pointer;
       font-size: 1.2rem;
+      color: #555;
     }
 
     button {
@@ -77,10 +91,9 @@
       border-radius: 6px;
       border: none;
       background: #1a73e8;
-      color: white;
+      color: #fff;
       font-size: 1rem;
       font-weight: 600;
-      cursor: pointer;
     }
 
     button:hover {
@@ -98,7 +111,7 @@
       background: #e8f4ff;
       padding: 12px 15px;
       margin: 20px auto;
-      max-width: 700px;
+      max-width: 600px;
       border-radius: 6px;
       font-weight: 600;
       color: #0a1a33;
@@ -114,13 +127,13 @@
 
     .back-button {
       display: inline-block;
-      margin-top: 25px;
+      margin: 25px auto 0;
       padding: 12px 20px;
       background: #13294b;
       color: white;
       text-decoration: none;
-      border-radius: 8px;
       font-weight: 600;
+      border-radius: 8px;
     }
 
     .back-button:hover {
@@ -157,15 +170,16 @@
 <div class="container">
 
   <div id="authBox" class="auth-box">
+
     <h2>Enter Password</h2>
+
     <p>Restricted to Captains & Selectors.</p>
 
     <div class="password-wrapper">
-      <input
-        type="password"
-        id="password"
-        placeholder="Enter password"
-        autocomplete="off">
+      <input type="password"
+             id="password"
+             placeholder="Enter password"
+             autocomplete="off" />
       <span class="toggle-password" id="togglePassword">👁️</span>
     </div>
 
@@ -174,6 +188,7 @@
     <div id="error" class="error">
       ❌ Incorrect password. Please try again.
     </div>
+
   </div>
 
   <div id="sheetContainer" style="display:none;">
@@ -182,7 +197,7 @@
       ✅ You are now logged in to the Captains & Selectors Area
     </div>
 
-    <iframe src="https://docs.google.com/spreadsheets/d/1pzKFz2a2Zi9URVq-ijtpsBhZkxD9zQqexIHIbRViODY/edit?gid=1991325413#gid=1991325413"></iframe>
+    <iframe src="https://docs.google.com/spreadsheets/d/1pzKFz2a2Zi9URVq-ijtpsBhZkxD9zQqexIHIbRViODY/edit?gid=1991325413"></iframe>
 
     <a href="/Home/captains/index.html" class="back-button">
       ⬅ Back to Captains & Selectors Area
@@ -197,6 +212,7 @@
 </footer>
 
 <script>
+
   const PASSWORD_HASH = window.CAPTAINS_PASSWORD_HASH;
   const SESSION_KEY = "captainsAuth";
 
@@ -214,7 +230,7 @@
     );
 
     return [...new Uint8Array(buf)]
-      .map(b => b.toString(16).padStart(2, "0"))
+      .map(b => b.toString(16).padStart(2,"0"))
       .join("");
   }
 
@@ -229,27 +245,19 @@
 
   togglePassword.addEventListener("click", () => {
     passwordInput.type =
-      passwordInput.type === "password"
-        ? "text"
-        : "password";
+      passwordInput.type === "password" ? "text" : "password";
 
     togglePassword.textContent =
-      passwordInput.type === "password"
-        ? "👁️"
-        : "🙈";
+      passwordInput.type === "password" ? "👁️" : "🙈";
   });
 
   async function unlock() {
-    const hash = await sha256(
-      passwordInput.value.trim()
-    );
+
+    const hash = await sha256(passwordInput.value.trim());
 
     if (hash === PASSWORD_HASH) {
       errorEl.style.display = "none";
-      sessionStorage.setItem(
-        SESSION_KEY,
-        PASSWORD_HASH
-      );
+      sessionStorage.setItem(SESSION_KEY, PASSWORD_HASH);
       showSheet();
     } else {
       errorEl.style.display = "block";
@@ -259,10 +267,9 @@
   submitBtn.addEventListener("click", unlock);
 
   passwordInput.addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-      unlock();
-    }
+    if (e.key === "Enter") unlock();
   });
+
 </script>
 
 </body>
