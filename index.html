@@ -551,10 +551,21 @@ const upcoming = rows
   .sort((a, b) => a.datetime - b.datetime);
 
 
-    const recent = rows
-      .filter(r => r.result && r.result.trim() !== "")
-      .sort((a, b) => b.datetime - a.datetime)
-      .slice(0, RESULTS_LIMIT);
+   // Show results from the last 14 days only
+const resultsCutoff = new Date();
+resultsCutoff.setDate(resultsCutoff.getDate() - 14);
+resultsCutoff.setHours(0, 0, 0, 0);
+
+const recent = rows
+  .filter(r =>
+    r.datetime &&
+    r.datetime >= resultsCutoff &&
+    r.datetime <= now &&
+    r.result &&
+    String(r.result).trim() !== ""
+  )
+  .sort((a, b) => b.datetime - a.datetime)
+  .slice(0, RESULTS_LIMIT);
 
     document.getElementById("upcoming-matches").innerHTML =
       upcoming.length
