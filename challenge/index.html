@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
 
-   <!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LZ8WDPHSL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-2LZ8WDPHSL');
-</script>
-  
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LZ8WDPHSL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2LZ8WDPHSL');
+  </script>
+
   <meta charset="UTF-8" />
   <title>Challenge — Notts Masters Badminton</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <style>
     body {
       margin: 0;
@@ -82,7 +83,8 @@
       transform: translateY(-4px);
       box-shadow: 0 6px 16px rgba(0,0,0,0.12);
     }
-/* Full‑width bottom banner */
+
+    /* Full-width bottom banner */
     .bottom-banner {
       width: 100%;
       margin-top: 40px;
@@ -93,6 +95,7 @@
       height: auto;
       display: block;
     }
+
     footer {
       margin-top: 50px;
       padding: 20px;
@@ -103,6 +106,7 @@
     }
   </style>
 </head>
+
 <body>
 
 <header>
@@ -112,6 +116,7 @@
 
 <!-- Shared nav include -->
 <div id="nav"></div>
+
 <script>
   fetch("/Home/nav.html")
     .then(response => response.text())
@@ -121,27 +126,48 @@
 </script>
 
 <div class="container">
+
   <h2>Choose Challenge</h2>
-  <p>Select from current or previous to view.</p>
+
+  <p>Select an option below to view.</p>
 
   <div class="grid">
-    <a class="card" href="/Home/challenge/current/">Current Season Challenge Weekend</a>
-    <a class="card" href="/Home/challenge/previous/">Previous Years Challenge Weekends</a>
+
+    <!-- Current Challenge Weekend -->
+    <a class="card" href="/Home/challenge/current/">
+      Current Season Challenge Weekend
+    </a>
+
+    <!-- Previous Challenge Weekends -->
+    <a class="card" href="/Home/challenge/previous/">
+      Previous Years Challenge Weekends
+    </a>
+
+    <!-- NEW: Challenge Matches -->
+    <a class="card" href="/Home/challenge/current/matches.html">
+      Current Challenge Matches
+    </a>
+
   </div>
+
 </div>
 
-   <!-- ⭐ Clickable bottom banner -->
-  <div class="bottom-banner">
-    <a href="/Home/">
-      <img src="/Home/documents/storage/Banner.jpg" alt="Notts Masters Banner">
-    </a>
-  </div>
+<!-- Clickable bottom banner -->
+<div class="bottom-banner">
+  <a href="/Home/">
+    <img
+      src="/Home/documents/storage/Banner.jpg"
+      alt="Notts Masters Banner"
+    >
+  </a>
+</div>
 
 <footer>
   © Notts Masters Badminton — Challenge
 </footer>
 
 </body>
+</html>
 </html>
 
 
