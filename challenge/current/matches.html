@@ -1,44 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-   <!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LZ8WDPHSL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-2LZ8WDPHSL');
-</script>
-  
-  <meta charset="UTF-8" />
-  <title>Challeneg Matches</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LZ8WDPHSL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2LZ8WDPHSL');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Challenge Matches — Notts Masters Badminton</title>
+
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #f5f5f5; color: #222; }
-    header { background: #0a1a33; color: white; padding: 20px; text-align: center; }
-    nav { background: #13294b; display: flex; justify-content: center; flex-wrap: wrap; padding: 10px 0; }
-    nav a { color: white; text-decoration: none; margin: 8px 15px; font-weight: 600; }
-    nav a:hover { text-decoration: underline; }
 
-    .container { max-width: 1000px; margin: 40px auto; padding: 0 20px 40px; text-align: center; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
 
-    iframe {
-      width: 100%; height: 800px; border: 0;
-      border-radius: 10px; background: white;
+    header {
+      background: #0a1a33;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+    }
+
+    header p {
+      margin: 0;
+    }
+
+    nav {
+      background: #13294b;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px 15px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 35px auto;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+
+    h2 {
+      color: #0a1a33;
+      text-align: center;
+      margin-bottom: 20px;
     }
 
     .message-box {
       background: white;
       padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-      font-size: 1.2rem;
-      margin-top: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      max-width: 800px;
+      margin: 30px auto;
     }
 
-    footer {
-      margin-top: 20px; padding: 20px;
-      text-align: center; background: #0a1a33; color: white;
+    #countdown {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a1a33;
+      margin-top: 15px;
+    }
+
+    .sheet-container {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .sheet-frame {
+      width: 100%;
+      height: 750px;
+      border: 0;
+      display: block;
+      background: white;
+    }
+
+    .sheet-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .sheet-link a {
+      display: inline-block;
+      background: #13294b;
+      color: white;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .sheet-link a:hover {
+      background: #0a1a33;
     }
 
     .bottom-banner {
@@ -51,79 +135,248 @@
       height: auto;
       display: block;
     }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      text-align: center;
+      background: #0a1a33;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+
+      .container {
+        margin: 20px auto;
+        padding: 0 10px;
+      }
+
+      .sheet-container {
+        padding: 8px;
+      }
+
+      .sheet-frame {
+        height: 650px;
+      }
+
+      .message-box {
+        padding: 20px;
+      }
+
+      #countdown {
+        font-size: 1.5rem;
+      }
+
+    }
+
   </style>
+
 </head>
+
 <body>
+
+<!-- HEADER -->
 
 <header>
   <h1>Notts Masters Badminton</h1>
-  <p>Challenge Matches</p>
+  <p>Challenge Weekend</p>
 </header>
 
+
+<!-- SHARED NAVIGATION -->
+
 <div id="nav"></div>
+
 <script>
-  fetch("../nav.html")
-    .then(r => r.text())
-    .then(html => document.getElementById("nav").innerHTML = html);
+  fetch("/Home/nav.html")
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Navigation could not be loaded");
+      }
+      return response.text();
+    })
+    .then(data => {
+      document.getElementById("nav").innerHTML = data;
+    })
+    .catch(error => {
+      console.error(error);
+    });
 </script>
 
-<div class="container">
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+  <h2>Challenge Matches</h2>
 
   <div id="content"></div>
 
-  <script>
-    const RELEASE_DATE = new Date("2026-09-01T10:00:00");
-    const content = document.getElementById("content");
+</main>
 
-    function renderCountdown() {
-      content.innerHTML = `
-        <div class="message-box">
-          <h2>Matches Coming Soon</h2>
-          <p>Once all matches have been confirmed, the full fixture list will appear here.</p>
 
-          <h3 style="margin-top:25px;">Countdown to Release</h3>
-          <div id="countdown" style="font-size:2rem; font-weight:700; margin-top:10px;">
-            <!-- countdown -->
-          </div>
+<!-- CHALLENGE MATCHES SCRIPT -->
+
+<script>
+
+  // Release date
+  const RELEASE_DATE = new Date("2026-09-01T10:00:00");
+
+  // Google Sheets spreadsheet
+  const SHEET_URL =
+    "https://docs.google.com/spreadsheets/d/1HLOWKebxqJyobwL2wv13uHyoBUp_e2JC/preview?gid=251650417";
+
+  // Direct Google Sheets link
+  const DIRECT_SHEET_URL =
+    "https://docs.google.com/spreadsheets/d/1HLOWKebxqJyobwL2wv13uHyoBUp_e2JC/edit?gid=251650417#gid=251650417";
+
+  const content = document.getElementById("content");
+
+  let countdownTimer = null;
+
+
+  // DISPLAY COUNTDOWN
+
+  function renderCountdown() {
+
+    content.innerHTML = `
+
+      <div class="message-box">
+
+        <h2>Challenge Matches Coming Soon</h2>
+
+        <p>
+          Once all Challenge Matches have been confirmed,
+          the full match list will appear here.
+        </p>
+
+        <h3 style="margin-top:25px;">
+          Countdown to Release
+        </h3>
+
+        <div id="countdown"></div>
+
+      </div>
+
+    `;
+
+  }
+
+
+  // DISPLAY CHALLENGE MATCHES
+
+  function showMatches() {
+
+    content.innerHTML = `
+
+      <div class="sheet-container">
+
+        <iframe
+          class="sheet-frame"
+          src="${SHEET_URL}"
+          title="Challenge Matches"
+          loading="lazy">
+        </iframe>
+
+        <div class="sheet-link">
+
+          <a
+            href="${DIRECT_SHEET_URL}"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Open Challenge Matches in Google Sheets
+
+          </a>
+
         </div>
-      `;
-    }
 
-    function updateCountdown() {
-      const now = new Date();
-      const diff = RELEASE_DATE - now;
+      </div>
 
-      if (diff <= 0) {
-        content.innerHTML = `
-          <iframe src="https://docs.google.com/spreadsheets/d/1HLOWKebxqJyobwL2wv13uHyoBUp_e2JC/edit?gid=251650417#gid=251650417"></iframe>
-        `;
+    `;
+
+  }
+
+
+  // UPDATE COUNTDOWN
+
+  function updateCountdown() {
+
+    const now = new Date();
+
+    const diff = RELEASE_DATE - now;
+
+    if (diff <= 0) {
+
+      showMatches();
+
+      if (countdownTimer !== null) {
         clearInterval(countdownTimer);
-        return;
+        countdownTimer = null;
       }
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+      return;
 
-      const countdownEl = document.getElementById("countdown");
-      if (countdownEl) {
-        countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-      }
     }
+
+    const days =
+      Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    const hours =
+      Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+    const minutes =
+      Math.floor((diff / (1000 * 60)) % 60);
+
+    const seconds =
+      Math.floor((diff / 1000) % 60);
+
+    const countdownEl =
+      document.getElementById("countdown");
+
+    if (countdownEl) {
+
+      countdownEl.textContent =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+    }
+
+  }
+
+
+  // START PAGE
+
+  if (new Date() < RELEASE_DATE) {
 
     renderCountdown();
-    const countdownTimer = setInterval(updateCountdown, 1000);
-    updateCountdown();
-  </script>
 
-</div>
+    countdownTimer =
+      setInterval(updateCountdown, 1000);
+
+  }
+
+  updateCountdown();
+
+</script>
+
+
+<!-- CLICKABLE BOTTOM BANNER -->
 
 <div class="bottom-banner">
+
   <a href="/Home/">
-    <img src="/Home/documents/storage/Banner.jpg" alt="Notts Masters Banner">
+
+    <img
+      src="/Home/documents/storage/Banner.jpg"
+      alt="Notts Masters Banner">
+
   </a>
+
 </div>
+
+
+<!-- FOOTER -->
 
 <footer>
   © Notts Masters Badminton — Challenge Matches
